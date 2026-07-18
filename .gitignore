@@ -2,8 +2,7 @@
 node_modules/
 *.log
 
-# Local visual QA captures. Keep only the final accepted home screenshot.
+# Local visual QA captures can contain personal task names; do not publish them.
 /*.png
 /*.jpg
 /*.mp4
-!/studio-v3.4-title-clear.png
