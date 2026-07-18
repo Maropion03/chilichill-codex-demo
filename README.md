@@ -32,8 +32,8 @@ ChiliChill 版新增了独立主题预设、CSS 覆盖层、一键安装入口�
 ### 1. clone
 
 ```bash
-git clone https://github.com/Maropion03/chilichill-codex-demo.git
-cd chilichill-codex-demo
+git clone https://github.com/Maropion03/chilichill-codex-skin.git
+cd chilichill-codex-skin
 ```
 
 ### 2. 准备 Codex
