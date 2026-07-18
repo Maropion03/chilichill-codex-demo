@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "chilichill-square-street-v1",
+  "name": "ChiliChill",
+  "brandSubtitle": "方街声场 / CHILI CHILL",
+  "tagline": "把今天的代码混进方街声场。",
+  "projectPrefix": "选择项目 · ",
+  "projectLabel": "◉  选择项目",
+  "statusText": "SIGNAL ACTIVE",
+  "quote": "EARTH MIX-IN / 2026",
+  "image": "background.jpg",
+  "appearance": "dark",
+  "art": {
+    "focusX": 0.8,
+    "focusY": 0.48,
+    "safeArea": "left",
+    "taskMode": "ambient"
+  },
+  "colors": {
+    "accent": "#f6e61e",
+    "accentAlt": "#e88987",
+    "secondary": "#84b3e2",
+    "highlight": "#b81d1d",
+    "line": "rgba(246, 230, 30, .28)"
+  }
+}

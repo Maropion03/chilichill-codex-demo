@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ChiliChill 方街主题 Codex GUI 单页视觉原型。保留 Codex 原生结构，以定制 Hero 和官方厚嘴唇星人素材完成换肤。"
+    />
+    <title>ChiliChill × Codex · 方街皮肤原型</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f7f4e9;
+        --paper-2: #fffdf6;
+        --ink: #11172a;
+        --muted: #697083;
+        --blue: #2468b5;
+        --blue-deep: #102c66;
+        --sky: #a9cceb;
+        --yellow: #f4da27;
+        --orange: #ef6136;
+        --pink: #e75e8e;
+        --cyan: #7bd8d0;
+        --green: #8fc82b;
+        --line: rgba(17, 23, 42, 0.16);
+        --line-strong: rgba(17, 23, 42, 0.38);
+        --shadow: rgba(26, 42, 80, 0.15);
+        --hazard: repeating-linear-gradient(135deg, var(--yellow) 0 10px, var(--ink) 10px 16px);
+        --display: "DIN Condensed", "Avenir Next Condensed", "PingFang SC", sans-serif;
+        --body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        --hand: "Kaiti SC", "STKaiti", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-width: 980px;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 70% -20%, rgba(123, 216, 208, 0.3), transparent 34%),
+          linear-gradient(125deg, #e9edf0, #f8f2e5 44%, #dfe9f1);
+        font-family: var(--body);
+      }
+
+      button,
+      textarea {
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .window {
+        display: grid;
+        grid-template-rows: 38px minmax(0, 1fr);
+        width: 100%;
+        height: 100%;
+        background: rgba(249, 247, 239, 0.88);
+      }
+
+      .menubar {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 0 17px;
+        border-bottom: 1px solid rgba(17, 23, 42, 0.18);
+        background: rgba(250, 248, 240, 0.9);
+        backdrop-filter: blur(18px);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+      }
+
+      .menubar .app-mark {
+        position: relative;
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        margin-right: 2px;
+        border: 1.5px solid var(--blue);
+        border-radius: 7px;
+        color: var(--blue);
+        font-family: var(--display);
+        font-size: 11px;
+      }
+
+      .menubar .app-mark::after {
+        content: "";
+        position: absolute;
+        right: -4px;
+        bottom: -3px;
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--yellow);
+      }
+
+      .menubar .arrows {
+        display: flex;
+        gap: 13px;
+        color: var(--blue);
+        font-size: 20px;
+      }
+
+      .window-actions {
+        display: flex;
+        gap: 18px;
+        margin-left: auto;
+        font-family: var(--display);
+        font-size: 15px;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 256px minmax(0, 1fr);
+        min-height: 0;
+        padding: 6px 0 0 6px;
+      }
+
+      .sidebar {
+        position: relative;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 0;
+        padding: 16px 12px 12px;
+        overflow: hidden;
+        border: 1px solid rgba(24, 71, 135, 0.24);
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+        background:
+          linear-gradient(180deg, rgba(248, 250, 245, 0.96), rgba(218, 232, 240, 0.92)),
+          var(--paper);
+        box-shadow: 8px 0 26px rgba(33, 70, 116, 0.08);
+      }
+
+      .sidebar::before {
+        content: "";
+        position: absolute;
+        width: 190px;
+        height: 190px;
+        right: -105px;
+        top: 43%;
+        border: 24px solid rgba(244, 218, 39, 0.42);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .sidebar::after {
+        content: "MIX-IN / EARTH WORKSITE 07";
+        position: absolute;
+        z-index: 0;
+        right: 4px;
+        top: 154px;
+        color: rgba(16, 44, 102, 0.24);
+        font-family: var(--display);
+        font-size: 7px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        writing-mode: vertical-rl;
+        pointer-events: none;
+      }
+
+      .codex-brand {
+        display: grid;
+        justify-items: start;
+        gap: 4px;
+        padding: 1px 8px 14px;
+      }
+
+      .codex-brand-logo {
+        display: block;
+        width: 118px;
+        height: auto;
+      }
+
+      .codex-engine {
+        padding-left: 2px;
+        color: rgba(17, 23, 42, 0.48);
+        font-family: var(--display);
+        font-size: 8px;
+        font-weight: 760;
+        letter-spacing: 0.2em;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+
+      .nav-list,
+      .thread-list {
+        display: grid;
+        gap: 3px;
+      }
+
+      .nav-button,
+      .thread-button {
+        position: relative;
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        align-items: center;
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 10px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        text-align: left;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .nav-button:hover,
+      .thread-button:hover {
+        background: rgba(255, 255, 255, 0.64);
+        transform: translateX(2px);
+      }
+
+      .nav-button.is-active {
+        background: var(--yellow);
+        box-shadow: 0 3px 0 rgba(17, 23, 42, 0.12);
+      }
+
+      .nav-button.is-active::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 2px;
+        height: 3px;
+        background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 12px);
+        opacity: 0.72;
+      }
+
+      .nav-icon {
+        color: var(--blue);
+        font-family: var(--display);
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 8px 7px;
+        color: var(--blue-deep);
+        font-family: var(--display);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+
+      .section-label::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 10px);
+      }
+
+      .thread-list {
+        position: relative;
+        z-index: 1;
+        align-content: start;
+        overflow: hidden;
+      }
+
+      .thread-list::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 16px;
+        top: 16px;
+        bottom: 16px;
+        width: 2px;
+        background: repeating-linear-gradient(180deg, rgba(36, 104, 181, 0.7) 0 7px, transparent 7px 11px);
+      }
+
+      .thread-button {
+        grid-template-columns: 14px 1fr auto;
+        min-height: 34px;
+        color: #30384a;
+        font-size: 12px;
+      }
+
+      .thread-button::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: 2px solid var(--pink);
+        border-radius: 50%;
+        background: var(--paper);
+        box-shadow: 0 0 0 3px rgba(247, 244, 233, 0.88);
+      }
+
+      .thread-button::after {
+        content: attr(data-stop);
+        color: rgba(16, 44, 102, 0.52);
+        font-family: var(--display);
+        font-size: 7px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      .thread-button.is-current {
+        background: rgba(255, 253, 246, 0.72);
+        color: var(--blue-deep);
+        font-weight: 700;
+      }
+
+      .thread-button.is-current::before {
+        border-color: var(--ink);
+        background: var(--yellow);
+      }
+
+      .sidebar-profile {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 38px 1fr auto;
+        align-items: center;
+        gap: 9px;
+        padding: 9px;
+        border: 1px solid rgba(17, 23, 42, 0.18);
+        border-radius: 13px;
+        background: rgba(255, 253, 246, 0.78);
+      }
+
+      .profile-orb {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--cyan);
+        color: var(--pink);
+        font-size: 23px;
+        line-height: 1;
+      }
+
+      .sidebar-profile strong,
+      .sidebar-profile small {
+        display: block;
+      }
+
+      .sidebar-profile strong {
+        font-size: 12px;
+      }
+
+      .sidebar-profile small {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .main-surface {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        margin-left: 6px;
+        overflow: hidden;
+        border: 1px solid rgba(24, 71, 135, 0.24);
+        border-right: 0;
+        border-bottom: 0;
+        border-radius: 18px 0 0 0;
+        background:
+          radial-gradient(circle at 92% 4%, rgba(123, 216, 208, 0.18), transparent 25%),
+          radial-gradient(circle at 13% 22%, rgba(244, 218, 39, 0.15), transparent 28%),
+          var(--paper);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.8);
+      }
+
+      .surface-blueprint {
+        position: absolute;
+        z-index: 0;
+        inset: 52px 0 0;
+        overflow: hidden;
+        opacity: 0.48;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(36, 104, 181, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(36, 104, 181, 0.045) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: linear-gradient(90deg, transparent 0 4%, #000 12% 88%, transparent 98%);
+      }
+
+      .blueprint-route {
+        position: absolute;
+        display: block;
+        height: 2px;
+        border-top: 2px dashed rgba(36, 104, 181, 0.34);
+        transform-origin: left center;
+      }
+
+      .blueprint-route::before,
+      .blueprint-route::after {
+        content: "";
+        position: absolute;
+        top: -6px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid var(--blue);
+        border-radius: 50%;
+        background: var(--paper);
+      }
+
+      .blueprint-route::before { left: 0; }
+      .blueprint-route::after { right: 0; }
+      .route-a { width: 36%; right: -6%; top: 24%; transform: rotate(-18deg); }
+      .route-b { width: 31%; left: 3%; bottom: 18%; transform: rotate(13deg); }
+
+      .surface-stamp {
+        position: absolute;
+        right: 18px;
+        bottom: 28px;
+        padding: 8px 11px;
+        border: 2px solid rgba(36, 104, 181, 0.3);
+        color: rgba(36, 104, 181, 0.3);
+        font-family: var(--display);
+        font-size: 8px;
+        font-weight: 900;
+        line-height: 1.45;
+        letter-spacing: 0.16em;
+        transform: rotate(-7deg);
+      }
+
+      .main-surface::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0.13;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.33'/%3E%3C/svg%3E");
+      }
+
+      .app-header {
+        position: relative;
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 52px;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(251, 249, 241, 0.82);
+        backdrop-filter: blur(13px);
+      }
+
+      .app-header::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: var(--hazard);
+      }
+
+      .app-header strong {
+        font-family: var(--display);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .app-header small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .header-route {
+        width: 135px;
+        height: 2px;
+        margin-left: 5px;
+        background: linear-gradient(90deg, var(--pink) 0 29%, transparent 29% 35%, var(--yellow) 35% 69%, transparent 69% 75%, var(--blue) 75%);
+        background-size: 180% 100%;
+        animation: route-shift 4.8s linear infinite;
+      }
+
+      .official-pill {
+        margin-left: auto;
+        padding: 6px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--paper-2);
+        font-size: 9px;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+
+      .home {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-rows: minmax(260px, 1fr) 128px auto 132px;
+        gap: 13px;
+        width: min(1120px, calc(100% - 40px));
+        height: calc(100% - 52px);
+        min-height: 0;
+        margin: 0 auto;
+        padding: 16px 0 14px;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 260px;
+        overflow: hidden;
+        border: 2px solid rgba(17, 23, 42, 0.65);
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 81% 18%, rgba(255, 255, 255, 0.95) 0 2%, transparent 8%),
+          radial-gradient(circle at 74% 28%, rgba(123, 216, 208, 0.45), transparent 24%),
+          linear-gradient(118deg, #173b7b 0 41%, #9fcce9 41% 72%, #f3df9d 100%);
+        box-shadow: 0 16px 34px var(--shadow), inset 0 0 0 5px rgba(255, 255, 255, 0.18);
+        isolation: isolate;
+      }
+
+      .hero::after {
+        content: "FANGJIE EARTH WORKSITE · ACCESS LINE 07 · KEEP HUMAN FORM";
+        position: absolute;
+        z-index: 2;
+        left: 45%;
+        right: -18px;
+        bottom: 18px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-block: 1px solid rgba(17, 23, 42, 0.6);
+        background: var(--hazard);
+        color: var(--paper-2);
+        font-family: var(--display);
+        font-size: 8px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-shadow: 1px 1px 0 var(--ink), -1px -1px 0 var(--ink);
+        transform: rotate(-2deg);
+        pointer-events: none;
+      }
+
+      #hero-shader {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+        opacity: 0.72;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 48% 0 0;
+        background: linear-gradient(90deg, rgba(12, 36, 84, 0.98), rgba(21, 62, 127, 0.92) 70%, transparent);
+        clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+      }
+
+      .scene-grid {
+        position: absolute;
+        left: 41%;
+        right: -8%;
+        bottom: -76%;
+        height: 160%;
+        transform: perspective(380px) rotateX(62deg) rotateZ(-6deg);
+        transform-origin: center top;
+        opacity: 0.34;
+        background-image:
+          linear-gradient(rgba(17, 23, 42, 0.32) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(17, 23, 42, 0.32) 1px, transparent 1px);
+        background-size: 46px 46px;
+      }
+
+      .cabin-frame {
+        position: absolute;
+        right: 30px;
+        top: 25px;
+        width: 48%;
+        height: calc(100% - 48px);
+        border: 3px solid rgba(255, 255, 255, 0.62);
+        border-radius: 48% 18px 18px 18px;
+        box-shadow:
+          inset 0 0 0 1px rgba(16, 44, 102, 0.42),
+          inset 0 0 36px rgba(255, 255, 255, 0.36),
+          0 16px 28px rgba(16, 44, 102, 0.2);
+        backdrop-filter: blur(2px) saturate(1.12);
+      }
+
+      .cabin-frame::before,
+      .cabin-frame::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+      }
+
+      .cabin-frame::before {
+        width: 190px;
+        height: 9px;
+        right: 18px;
+        bottom: 14px;
+        background: var(--yellow);
+        box-shadow: -56px -126px 0 -2px rgba(255, 255, 255, 0.72);
+        transform: rotate(-4deg);
+      }
+
+      .cabin-frame::after {
+        width: 24px;
+        height: 24px;
+        right: 16px;
+        top: 16px;
+        border: 5px solid var(--orange);
+        background: transparent;
+      }
+
+      .ufo {
+        position: absolute;
+        right: 15%;
+        top: 14px;
+        width: 88px;
+        height: 30px;
+        border: 2px solid rgba(17, 23, 42, 0.6);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 10px 17px rgba(36, 104, 181, 0.22);
+        transform: rotate(7deg);
+      }
+
+      .ufo::before {
+        content: "";
+        position: absolute;
+        width: 42px;
+        height: 24px;
+        left: 21px;
+        top: -17px;
+        border: 2px solid rgba(17, 23, 42, 0.6);
+        border-bottom: 0;
+        border-radius: 50% 50% 0 0;
+        background: rgba(123, 216, 208, 0.5);
+      }
+
+      .orbit-route {
+        position: absolute;
+        z-index: 2;
+        right: 44px;
+        bottom: -48px;
+        width: 470px;
+        height: 260px;
+        border: 2px dashed rgba(255, 255, 255, 0.72);
+        border-radius: 50%;
+        transform: rotate(-8deg);
+        pointer-events: none;
+        animation: orbit-pulse 4.6s ease-in-out infinite;
+      }
+
+      .orbit-route::before,
+      .orbit-route::after {
+        position: absolute;
+        font-family: var(--display);
+        font-weight: 900;
+      }
+
+      .orbit-route::before {
+        content: "";
+        left: 52px;
+        top: 14px;
+        width: 12px;
+        height: 12px;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--pink);
+        box-shadow: 318px 89px 0 -2px var(--yellow);
+      }
+
+      .orbit-route::after {
+        content: "FJ-SITE / 07";
+        right: 45px;
+        top: 38px;
+        padding: 3px 6px;
+        background: rgba(255, 253, 246, 0.76);
+        color: var(--blue-deep);
+        font-size: 7px;
+        letter-spacing: 0.14em;
+      }
+
+      .hero-copy {
+        position: absolute;
+        left: 42px;
+        top: 38px;
+        z-index: 4;
+        width: 42%;
+        color: #fffaf0;
+      }
+
+      .hero-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 10px;
+      }
+
+      .hero-brand-logo {
+        display: block;
+        flex: 0 0 auto;
+        width: 108px;
+        height: 57px;
+        background: #fffaf0;
+        -webkit-mask: url("./assets/official/chilichill-logo-b.png") center / contain no-repeat;
+        mask: url("./assets/official/chilichill-logo-b.png") center / contain no-repeat;
+        filter: drop-shadow(0 4px 12px rgba(4, 17, 47, 0.2));
+      }
+
+      .hero-lockup {
+        max-width: 84px;
+        color: var(--yellow);
+        font-family: var(--display);
+        font-size: 8px;
+        font-weight: 800;
+        line-height: 1.55;
+        letter-spacing: 0.16em;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: var(--hand);
+        font-size: clamp(34px, 3.6vw, 58px);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: 0.01em;
+        text-shadow: 0 4px 18px rgba(4, 17, 47, 0.34);
+      }
+
+      .hero h1 span {
+        color: var(--yellow);
+        font-family: var(--display);
+        font-size: 0.36em;
+        letter-spacing: 0.16em;
+        vertical-align: top;
+      }
+
+      .hero-subtitle {
+        max-width: 380px;
+        margin: 14px 0 0;
+        color: rgba(255, 250, 240, 0.82);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .hero-route {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 18px;
+        font-family: var(--display);
+        font-size: 9px;
+        letter-spacing: 0.14em;
+      }
+
+      .hero-route i {
+        width: 9px;
+        height: 9px;
+        border: 2px solid var(--yellow);
+        border-radius: 50%;
+      }
+
+      .hero-route b {
+        width: 45px;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--pink) 0 7px, transparent 7px 11px);
+      }
+
+      .resident {
+        position: absolute;
+        z-index: 3;
+        pointer-events: none;
+        filter: drop-shadow(0 13px 8px rgba(26, 42, 80, 0.22));
+        transition: transform 260ms ease-out;
+      }
+
+      .resident img {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+      }
+
+      .resident-cu {
+        right: 270px;
+        bottom: -17px;
+        width: 222px;
+        transform: rotate(-2deg);
+      }
+
+      .resident-yuh {
+        right: 28px;
+        bottom: -15px;
+        width: 270px;
+        transform: rotate(3deg);
+      }
+
+      .mission-tag {
+        position: absolute;
+        z-index: 5;
+        right: 25px;
+        top: 76px;
+        display: grid;
+        gap: 2px;
+        width: 135px;
+        padding: 9px 11px;
+        border: 2px solid var(--ink);
+        background: var(--yellow);
+        box-shadow: 5px 5px 0 rgba(17, 23, 42, 0.15);
+        transform: rotate(2deg);
+        font-family: var(--display);
+      }
+
+      .mission-tag small {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+
+      .mission-tag strong {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+      }
+
+      .suggestions {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .suggestion {
+        position: relative;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-width: 0;
+        padding: 19px 15px 12px;
+        overflow: hidden;
+        border: 1px solid rgba(17, 23, 42, 0.34);
+        border-radius: 7px;
+        background:
+          linear-gradient(90deg, var(--accent) 0 34%, transparent 34%) top / 100% 4px no-repeat,
+          linear-gradient(135deg, rgba(36, 104, 181, 0.055) 0 1px, transparent 1px 13px),
+          rgba(255, 253, 246, 0.9);
+        box-shadow: 5px 5px 0 rgba(26, 42, 80, 0.1);
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+        text-align: left;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .suggestion::after {
+        content: "";
+        position: absolute;
+        width: 62px;
+        height: 62px;
+        right: -22px;
+        bottom: -24px;
+        border: 9px solid var(--accent);
+        border-radius: 50%;
+        opacity: 0.22;
+      }
+
+      .suggestion::before {
+        content: attr(data-ticket);
+        position: absolute;
+        z-index: 1;
+        right: 13px;
+        top: 9px;
+        padding: 3px 5px;
+        background: var(--blue-deep);
+        color: var(--paper-2);
+        font-family: var(--display);
+        font-size: 7px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+      }
+
+      .suggestion:hover {
+        z-index: 2;
+        transform: translateY(-5px) rotate(-0.4deg);
+        background: #fffef9;
+        box-shadow: 0 14px 25px rgba(26, 42, 80, 0.14);
+      }
+
+      .suggestion:nth-child(1) { --accent: var(--pink); }
+      .suggestion:nth-child(2) { --accent: var(--yellow); }
+      .suggestion:nth-child(3) { --accent: var(--cyan); }
+      .suggestion:nth-child(4) { --accent: var(--orange); }
+
+      .suggestion-icon {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        place-items: center;
+        margin-bottom: 8px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--accent);
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 900;
+        box-shadow: 3px 3px 0 rgba(17, 23, 42, 0.13);
+      }
+
+      .suggestion strong {
+        align-self: center;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .suggestion small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        color: var(--muted);
+        font-family: var(--display);
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+
+      .suggestion small::before {
+        content: "";
+        flex: 0 0 auto;
+        width: 7px;
+        height: 7px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .project-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 7px 12px 7px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 5px;
+        background:
+          repeating-linear-gradient(90deg, rgba(36, 104, 181, 0.035) 0 1px, transparent 1px 42px),
+          rgba(255, 253, 246, 0.82);
+        box-shadow: 4px 4px 0 rgba(26, 42, 80, 0.08);
+      }
+
+      .project-row > span {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        min-width: 122px;
+        margin: -7px 0 -7px -14px;
+        padding: 0 24px 0 14px;
+        clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 50%, calc(100% - 17px) 100%, 0 100%);
+        background: var(--blue-deep);
+        color: var(--paper-2);
+        font-family: var(--display);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      .project-row::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        order: 2;
+        background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 13px);
+      }
+
+      .project-select {
+        order: 3;
+        padding: 7px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--yellow) 0 6px, var(--paper-2) 6px);
+        color: var(--blue-deep);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .composer {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: auto 1fr;
+        gap: 7px 10px;
+        padding: 13px 14px 12px;
+        border: 2px solid rgba(36, 104, 181, 0.55);
+        overflow: hidden;
+        border-radius: 7px;
+        background:
+          radial-gradient(circle at 89% 24%, rgba(123, 216, 208, 0.22), transparent 23%),
+          linear-gradient(rgba(36, 104, 181, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(36, 104, 181, 0.055) 1px, transparent 1px),
+          rgba(255, 253, 246, 0.94);
+        background-size: auto, 26px 26px, 26px 26px, auto;
+        box-shadow: 0 12px 25px rgba(26, 42, 80, 0.12), inset 0 0 0 4px rgba(255, 255, 255, 0.44);
+      }
+
+      .composer::before {
+        content: "FIELD TERMINAL / 07";
+        position: absolute;
+        right: 84px;
+        top: 0;
+        padding: 4px 9px 5px;
+        border-inline: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        background: var(--blue-deep);
+        color: var(--paper-2);
+        font-family: var(--display);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      .composer::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 148px;
+        height: 7px;
+        background: var(--hazard);
+        pointer-events: none;
+      }
+
+      .composer label {
+        grid-column: 1 / -1;
+        color: var(--blue-deep);
+        font-family: var(--display);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .add-button,
+      .send-button {
+        align-self: end;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .add-button {
+        background: var(--paper-2);
+        color: var(--blue);
+      }
+
+      .send-button {
+        background: var(--pink);
+        color: white;
+        box-shadow: 3px 3px 0 rgba(17, 23, 42, 0.16);
+      }
+
+      .composer textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 2px 0;
+        resize: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .composer textarea::placeholder {
+        color: #7a8291;
+      }
+
+      .signal-bars {
+        position: absolute;
+        right: 18px;
+        top: 13px;
+        display: flex;
+        align-items: end;
+        gap: 3px;
+        height: 15px;
+        pointer-events: none;
+      }
+
+      .signal-bars i {
+        width: 3px;
+        height: var(--h);
+        background: var(--pink);
+        animation: signal-pulse 1.1s ease-in-out infinite alternate;
+        animation-delay: var(--d);
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 30;
+        left: calc(50% + 128px);
+        bottom: 28px;
+        padding: 10px 15px;
+        border: 2px solid var(--ink);
+        background: var(--yellow);
+        box-shadow: 5px 5px 0 rgba(17, 23, 42, 0.16);
+        font-family: var(--display);
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0;
+        transform: translate(-50%, 18px);
+        transition: opacity 180ms ease, transform 180ms ease;
+        pointer-events: none;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes enter-up {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes route-shift {
+        to { background-position: 180% 0; }
+      }
+
+      @keyframes orbit-pulse {
+        50% { opacity: 0.5; transform: rotate(-6deg) scale(1.015); }
+      }
+
+      @keyframes signal-pulse {
+        to { height: 3px; background: var(--yellow); }
+      }
+
+      .hero,
+      .suggestion,
+      .project-row,
+      .composer {
+        animation: enter-up 520ms both cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .suggestion:nth-child(1) { animation-delay: 70ms; }
+      .suggestion:nth-child(2) { animation-delay: 110ms; }
+      .suggestion:nth-child(3) { animation-delay: 150ms; }
+      .suggestion:nth-child(4) { animation-delay: 190ms; }
+      .project-row { animation-delay: 220ms; }
+      .composer { animation-delay: 260ms; }
+
+      @media (max-height: 820px) {
+        .home {
+          grid-template-rows: minmax(230px, 1fr) 116px auto 114px;
+          gap: 10px;
+          padding-top: 11px;
+        }
+
+        .hero {
+          min-height: 230px;
+        }
+
+        .hero-copy {
+          left: 34px;
+          top: 28px;
+        }
+
+        .hero-subtitle {
+          margin-top: 9px;
+        }
+
+        .hero-route {
+          margin-top: 10px;
+        }
+
+        .resident-cu { height: 210px; }
+        .resident-yuh { height: 205px; }
+      }
+
+      @media (max-width: 1180px) {
+        .app-shell { grid-template-columns: 228px minmax(0, 1fr); }
+        .home { width: min(970px, calc(100% - 30px)); }
+        .hero-copy { width: 47%; left: 30px; }
+        .resident-cu { right: 202px; transform: scale(0.9) rotate(-2deg); transform-origin: bottom right; }
+        .resident-yuh { right: 15px; transform: scale(0.88) rotate(3deg); transform-origin: bottom right; }
+        .mission-tag { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="window">
+      <header class="menubar" aria-label="窗口菜单">
+        <span class="app-mark">CC</span>
+        <span class="arrows" aria-hidden="true"><b>←</b><b>→</b></span>
+        <span>文件</span><span>编辑</span><span>视图</span><span>帮助</span>
+        <span class="window-actions" aria-hidden="true"><i>−</i><i>□</i><i>×</i></span>
+      </header>
+
+      <div class="app-shell">
+        <aside class="sidebar" aria-label="Codex 导航">
+          <div>
+            <div class="codex-brand" aria-label="ChiliChill，Codex Engine">
+              <strong class="visually-hidden">Codex</strong>
+              <img class="codex-brand-logo" src="./assets/official/chilichill-logo-b.png" alt="ChiliChill" />
+              <small class="codex-engine">CODEX ENGINE</small>
+            </div>
+            <nav class="nav-list">
+              <button class="nav-button is-active" type="button"><span class="nav-icon">✦</span><span>新建任务</span></button>
+              <button class="nav-button" type="button"><span class="nav-icon">▦</span><span>已安排</span></button>
+              <button class="nav-button" type="button"><span class="nav-icon">◇</span><span>技能</span></button>
+              <button class="nav-button" type="button"><span class="nav-icon">⌘</span><span>站点</span></button>
+              <button class="nav-button" type="button"><span class="nav-icon">↗</span><span>拉取请求</span></button>
+              <button class="nav-button" type="button"><span class="nav-icon">○</span><span>聊天</span></button>
+            </nav>
+          </div>
+
+          <div class="section-label">方街项目</div>
+          <div class="thread-list">
+            <button class="thread-button is-current" type="button" data-stop="FJ-01">混入人类计划</button>
+            <button class="thread-button" type="button" data-stop="FJ-02">厚嘴唇居民档案</button>
+            <button class="thread-button" type="button" data-stop="FJ-03">飞碟观察日志</button>
+            <button class="thread-button" type="button" data-stop="FJ-04">方街纪念品商店</button>
+            <button class="thread-button" type="button" data-stop="FJ-05">舞美与 VJ 记录</button>
+          </div>
+
+          <div class="sidebar-profile">
+            <span class="profile-orb" aria-hidden="true">●</span>
+            <span><strong>驻地观察员</strong><small>方街 · 地球支部</small></span>
+            <b aria-hidden="true">•••</b>
+          </div>
+        </aside>
+
+        <main class="main-surface">
+          <div class="surface-blueprint" aria-hidden="true">
+            <span class="blueprint-route route-a"></span>
+            <span class="blueprint-route route-b"></span>
+            <span class="surface-stamp">MIX-IN<br />WORKSITE 07</span>
+          </div>
+          <header class="app-header">
+            <strong>ChiliChill × Codex</strong>
+            <span class="header-route" aria-hidden="true"></span>
+            <small>混入人类计划 II</small>
+            <span class="official-pill">HUMAN MIX-IN STATUS · ONLINE</span>
+          </header>
+
+          <section class="home" aria-label="Codex 首页换肤原型">
+            <section class="hero" id="hero">
+              <canvas id="hero-shader" aria-hidden="true"></canvas>
+              <div class="scene-grid" aria-hidden="true"></div>
+              <div class="cabin-frame" aria-hidden="true"></div>
+              <div class="ufo" aria-hidden="true"></div>
+              <div class="orbit-route" aria-hidden="true"></div>
+
+              <div class="hero-copy">
+                <div class="hero-brand-row">
+                  <span class="hero-brand-logo" role="img" aria-label="ChiliChill"></span>
+                  <span class="hero-lockup">SQUARE STREET<br />× CODEX</span>
+                </div>
+                <h1>今天想混入<br />什么任务？<span>07</span></h1>
+                <p class="hero-subtitle">和厚嘴唇星人一起，把地球工作写进今天的旅行日志。</p>
+                <div class="hero-route" aria-hidden="true"><i></i><b></b><span>方街驻地 → CODEX WORKSPACE</span></div>
+              </div>
+
+              <div class="resident resident-cu" aria-label="Cu夏厚嘴唇星人 AIGC 抠图版本">
+                <img src="./assets/generated/cu-aigc-cutout.png" alt="" />
+              </div>
+              <div class="resident resident-yuh" aria-label="YuH 厚嘴唇星人 AIGC 抠图版本">
+                <img src="./assets/generated/yuh-aigc-cutout.png" alt="" />
+              </div>
+
+              <div class="mission-tag" aria-hidden="true">
+                <small>EARTH VISITOR PASS</small>
+                <strong>方街驻地 · 07</strong>
+              </div>
+            </section>
+
+            <div class="suggestions" aria-label="Codex 原生建议卡模拟">
+              <button class="suggestion" type="button" data-ticket="WORK ORDER / 01" data-prompt="探索并理解当前代码库">
+                <span class="suggestion-icon">&lt;/&gt;</span><strong>探索并理解代码</strong><small>OBSERVATION ROUTE 01</small>
+              </button>
+              <button class="suggestion" type="button" data-ticket="WORK ORDER / 02" data-prompt="构建一个新功能或应用">
+                <span class="suggestion-icon">✦</span><strong>构建新功能或应用</strong><small>CONSTRUCTION ROUTE 02</small>
+              </button>
+              <button class="suggestion" type="button" data-ticket="WORK ORDER / 03" data-prompt="审查代码并提出修改建议">
+                <span class="suggestion-icon">✓</span><strong>审查代码并提出建议</strong><small>INSPECTION ROUTE 03</small>
+              </button>
+              <button class="suggestion" type="button" data-ticket="WORK ORDER / 04" data-prompt="修复问题和失败的测试">
+                <span class="suggestion-icon">⌁</span><strong>修复问题和失败</strong><small>REPAIR ROUTE 04</small>
+              </button>
+            </div>
+
+            <div class="project-row">
+              <span>选择项目</span>
+              <button class="project-select" id="project-select" type="button">▣ /Users/medusa/Documents/开发⌄</button>
+            </div>
+
+            <form class="composer" id="composer">
+              <label for="prompt">厚嘴唇星球驻地通讯</label>
+              <span class="signal-bars" aria-hidden="true">
+                <i style="--h: 5px; --d: -0.1s"></i><i style="--h: 12px; --d: -0.35s"></i><i style="--h: 8px; --d: -0.65s"></i><i style="--h: 15px; --d: -0.8s"></i><i style="--h: 6px; --d: -0.45s"></i>
+              </span>
+              <button class="add-button" type="button" aria-label="添加附件">＋</button>
+              <textarea id="prompt" rows="2" placeholder="随心输入，让驻地观察员陪你写点什么……"></textarea>
+              <button class="send-button" type="submit" aria-label="发送">↑</button>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const hero = document.querySelector("#hero");
+      const prompt = document.querySelector("#prompt");
+      const toast = document.querySelector("#toast");
+      const composer = document.querySelector("#composer");
+      const residents = [...document.querySelectorAll(".resident")];
+      let toastTimer;
+
+      document.querySelectorAll(".suggestion").forEach((button) => {
+        button.addEventListener("click", () => {
+          prompt.value = button.dataset.prompt;
+          prompt.focus();
+        });
+      });
+
+      document.querySelectorAll(".nav-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".nav-button").forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+        });
+      });
+
+      document.querySelectorAll(".thread-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".thread-button").forEach((item) => item.classList.remove("is-current"));
+          button.classList.add("is-current");
+        });
+      });
+
+      document.querySelector("#project-select").addEventListener("click", () => {
+        showToast("真实注入时会打开 Codex 原生项目菜单");
+      });
+
+      composer.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!prompt.value.trim()) {
+          prompt.focus();
+          return;
+        }
+        prompt.value = "";
+        showToast("演示模式：任务已送往方街驻地");
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2300);
+      }
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hero.addEventListener("pointermove", (event) => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          residents[0].style.transform = `translate(${x * 8}px, ${y * 5}px) rotate(-2deg)`;
+          residents[1].style.transform = `translate(${x * 13}px, ${y * 7}px) rotate(3deg)`;
+        });
+        hero.addEventListener("pointerleave", () => residents.forEach((item) => item.removeAttribute("style")));
+      }
+
+      const canvas = document.querySelector("#hero-shader");
+      const gl = canvas.getContext("webgl", { alpha: true, antialias: false });
+
+      if (gl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const vertex = `attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`;
+        const fragment = `
+          precision mediump float;
+          uniform vec2 r;
+          uniform float t;
+          float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+          void main(){
+            vec2 uv=gl_FragCoord.xy/r.xy;
+            vec2 p=uv-.5; p.x*=r.x/r.y;
+            float ring=1.-smoothstep(.006,.012,abs(length(p-vec2(.34,.03))-(.27+.012*sin(t*.45))));
+            float orbit=1.-smoothstep(.004,.009,abs(p.y+p.x*.22-.15));
+            float stars=step(.994,h(floor((uv+vec2(t*.003,0.))*92.)));
+            vec3 c=mix(vec3(.14,.41,.71),vec3(.48,.86,.82),uv.x);
+            float a=ring*.14+orbit*.09+stars*.18;
+            gl_FragColor=vec4(c,a);
+          }`;
+        const compile = (type, source) => {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          return shader;
+        };
+        const program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+        const position = gl.getAttribLocation(program, "p");
+        gl.enableVertexAttribArray(position);
+        gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+        const resolution = gl.getUniformLocation(program, "r");
+        const time = gl.getUniformLocation(program, "t");
+        function render(now) {
+          const ratio = Math.min(devicePixelRatio || 1, 2);
+          const width = Math.floor(canvas.clientWidth * ratio);
+          const height = Math.floor(canvas.clientHeight * ratio);
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height);
+          }
+          gl.uniform2f(resolution, width, height);
+          gl.uniform1f(time, now * 0.001);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+          requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+      }
+    </script>
+  </body>
+</html>
