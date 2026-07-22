@@ -552,7 +552,9 @@
     setStyleProperty(root, "--dream-skin-art", `url("${artUrl}")`);
     applyTheme(root, shell);
     applyArtMetadata(root);
-    root.classList.add("codex-dream-skin");
+    if (!root.classList.contains("codex-dream-skin")) {
+      root.classList.add("codex-dream-skin");
+    }
     return shell;
   };
 
@@ -703,9 +705,15 @@
     }
   };
   const observer = new MutationObserver(() => scheduleEnsure({ route: true }));
-  rootObserver = new MutationObserver(() => {
+  rootObserver = new MutationObserver((records) => {
     if (samplingNativeShell) return;
-    scheduleEnsure({ root: true, route: true });
+    const meaningful = records.some((record) => {
+      const attributeName = record.attributeName;
+      if (!attributeName) return true;
+      return record.oldValue !== record.target.getAttribute(attributeName);
+    });
+    if (!meaningful) return;
+    scheduleEnsure({ root: true, route: false });
   });
   const resizeHandler = () => scheduleEnsure({ route: true, layout: true });
   if (typeof ResizeObserver === "function") {
@@ -751,11 +759,13 @@
   });
   rootObserver.observe(document.documentElement, {
     attributes: true,
+    attributeOldValue: true,
     attributeFilter: ["class", "data-theme", "data-appearance", "data-color-mode", "style"],
   });
   if (document.body) {
     rootObserver.observe(document.body, {
       attributes: true,
+      attributeOldValue: true,
       attributeFilter: ["class", "data-theme", "data-appearance", "data-color-mode", "style"],
     });
   }

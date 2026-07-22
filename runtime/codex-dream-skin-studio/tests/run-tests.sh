@@ -73,6 +73,7 @@ TEST_INJECTOR_JOB_LABEL="com.openai.codex-dream-skin-studio.tests.$$"
 DUMMY_PID=""
 STATUS_PID=""
 WATCH_PID=""
+UNREACHABLE_PID=""
 cleanup_tests() {
   if [ -n "$DUMMY_PID" ]; then
     /bin/kill -TERM "$DUMMY_PID" 2>/dev/null || true
@@ -86,9 +87,56 @@ cleanup_tests() {
     /bin/kill -TERM "$WATCH_PID" 2>/dev/null || true
     wait "$WATCH_PID" 2>/dev/null || true
   fi
+  if [ -n "$UNREACHABLE_PID" ]; then
+    /bin/kill -TERM "$UNREACHABLE_PID" 2>/dev/null || true
+    wait "$UNREACHABLE_PID" 2>/dev/null || true
+  fi
   /bin/rm -rf "$TMP"
 }
 trap cleanup_tests EXIT
+
+# A watcher whose Codex CDP endpoint disappeared must not survive forever and
+# flood logs. Use a freshly released loopback port and require a bounded exit.
+UNREACHABLE_PORT="$("$NODE" -e '
+  const server = require("node:net").createServer();
+  server.listen(0, "127.0.0.1", () => {
+    process.stdout.write(String(server.address().port));
+    server.close();
+  });
+')"
+"$NODE" "$ROOT/scripts/injector.mjs" --watch --port "$UNREACHABLE_PORT" \
+  --exit-after-unreachable-ms 5000 >"$TMP/unreachable-watcher.log" 2>&1 &
+UNREACHABLE_PID="$!"
+UNREACHABLE_DEADLINE=$((SECONDS + 8))
+while /bin/kill -0 "$UNREACHABLE_PID" 2>/dev/null && [ "$SECONDS" -lt "$UNREACHABLE_DEADLINE" ]; do
+  /bin/sleep 0.2
+done
+if /bin/kill -0 "$UNREACHABLE_PID" 2>/dev/null; then
+  printf 'Watcher did not exit after its CDP endpoint stayed unreachable.\n' >&2
+  exit 1
+fi
+wait "$UNREACHABLE_PID"
+UNREACHABLE_PID=""
+/usr/bin/grep -F -q 'watcher exiting' "$TMP/unreachable-watcher.log"
+
+# Startup recovery must be a removable user LaunchAgent and must never restart
+# a normally launched Codex without an explicit macOS confirmation.
+RECOVERY_HOME="$TMP/recovery-home"
+/bin/mkdir -p "$RECOVERY_HOME"
+/usr/bin/env HOME="$RECOVERY_HOME" "$ROOT/scripts/install-startup-recovery-macos.sh" \
+  --port "$UNREACHABLE_PORT" --no-load >/dev/null
+RECOVERY_PLIST="$RECOVERY_HOME/Library/LaunchAgents/com.openai.codex-dream-skin-studio.startup-recovery.plist"
+[ -f "$RECOVERY_PLIST" ]
+[ "$(/usr/bin/plutil -extract Label raw -o - "$RECOVERY_PLIST")" = \
+  'com.openai.codex-dream-skin-studio.startup-recovery' ]
+[ "$(/usr/bin/plutil -extract StartInterval raw -o - "$RECOVERY_PLIST")" = "10" ]
+[ "$(/usr/bin/plutil -extract RunAtLoad raw -o - "$RECOVERY_PLIST")" = "true" ]
+/usr/bin/grep -F -q 'display dialog' "$ROOT/scripts/startup-recovery-macos.sh"
+/usr/bin/grep -F -q -- '--restart-existing' "$ROOT/scripts/startup-recovery-macos.sh"
+/usr/bin/grep -F -q 'codex_is_running || exit 0' "$ROOT/scripts/startup-recovery-macos.sh"
+/usr/bin/env HOME="$RECOVERY_HOME" "$ROOT/scripts/uninstall-startup-recovery-macos.sh" \
+  --no-unload >/dev/null
+[ ! -e "$RECOVERY_PLIST" ]
 
 # Standalone archives flatten macos/ to their root. Prompt guides and NOTICE
 # must describe that layout and must not claim that Windows assets are bundled.

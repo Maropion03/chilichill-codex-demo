@@ -12,6 +12,9 @@ for file in \
   "$ROOT/Verify ChiliChill Codex Skin.command" \
   "$ROOT/Restore Official Codex.command" \
   "$RUNTIME/assets/chilichill-overrides.css" \
+  "$RUNTIME/scripts/startup-recovery-macos.sh" \
+  "$RUNTIME/scripts/install-startup-recovery-macos.sh" \
+  "$RUNTIME/scripts/uninstall-startup-recovery-macos.sh" \
   "$THEME/theme.json" \
   "$THEME/background.jpg" \
   "$RUNTIME/LICENSE" \
@@ -25,6 +28,7 @@ done
 /bin/bash -n "$ROOT/Restore Official Codex.command"
 /usr/bin/grep -q 'chilichill-overrides.css' "$RUNTIME/scripts/injector.mjs"
 /usr/bin/grep -q 'preset-chilichill-square-street' "$THEME/theme.json"
+/usr/bin/grep -q 'install-startup-recovery-macos.sh' "$ROOT/Install ChiliChill Codex Skin.command"
 
 node "$RUNTIME/scripts/injector.mjs" --check-payload --theme-dir "$THEME" >/dev/null
 (cd "$RUNTIME" && npm test)

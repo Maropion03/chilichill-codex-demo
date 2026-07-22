@@ -18,6 +18,10 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+if [ "$UNINSTALL" = "true" ] && [ -x "$SCRIPT_DIR/uninstall-startup-recovery-macos.sh" ]; then
+  "$SCRIPT_DIR/uninstall-startup-recovery-macos.sh" --unload
+fi
+
 discover_codex_app
 require_macos_runtime
 ensure_state_root

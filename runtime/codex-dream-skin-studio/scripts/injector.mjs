@@ -134,6 +134,7 @@ function parseArgs(argv) {
     port: 9341,
     mode: "watch",
     timeoutMs: 30000,
+    exitAfterUnreachableMs: 30000,
     screenshot: null,
     reload: false,
     themeDir: null,
@@ -155,6 +156,7 @@ function parseArgs(argv) {
     else if (arg === "--finish-operation") options.mode = "finish-operation";
     else if (arg === "--check-payload") options.mode = "check";
     else if (arg === "--timeout-ms") options.timeoutMs = Number(argv[++i]);
+    else if (arg === "--exit-after-unreachable-ms") options.exitAfterUnreachableMs = Number(argv[++i]);
     else if (arg === "--screenshot") options.screenshot = path.resolve(argv[++i]);
     else if (arg === "--theme-dir") options.themeDir = path.resolve(argv[++i]);
     else if (arg === "--operation-state") options.operationState = path.resolve(argv[++i]);
@@ -171,6 +173,10 @@ function parseArgs(argv) {
   }
   if (!Number.isFinite(options.timeoutMs) || options.timeoutMs < 250 || options.timeoutMs > 120000) {
     throw new Error(`Invalid timeout: ${options.timeoutMs}`);
+  }
+  if (!Number.isInteger(options.exitAfterUnreachableMs)
+    || options.exitAfterUnreachableMs < 5000 || options.exitAfterUnreachableMs > 300000) {
+    throw new Error(`Invalid unreachable exit timeout: ${options.exitAfterUnreachableMs}`);
   }
   if (options.operationToken !== null && !/^\d{1,12}:\d{13}:\d{1,8}$/.test(options.operationToken)) {
     throw new Error("Invalid operation token");
@@ -1269,6 +1275,7 @@ async function runWatch(options) {
   let reloadChain = Promise.resolve();
   let discoveryDelayMs = 100;
   let lastListErrorAt = 0;
+  let unreachableSince = 0;
   let operationSignalChain = Promise.resolve();
   let activeOperation = null;
   let pauseRecovery = null;
@@ -1585,10 +1592,16 @@ async function runWatch(options) {
       try {
         targets = await listAppTargets(options.port);
         discoveryDelayMs = 100;
+        unreachableSince = 0;
       } catch (error) {
+        if (!unreachableSince) unreachableSince = Date.now();
         if (Date.now() - lastListErrorAt >= 2000) {
           console.error(`[dream-skin] ${new Date().toISOString()} ${error.message}`);
           lastListErrorAt = Date.now();
+        }
+        if (Date.now() - unreachableSince >= options.exitAfterUnreachableMs) {
+          console.error(`[dream-skin] endpoint unavailable for ${options.exitAfterUnreachableMs}ms; watcher exiting`);
+          break;
         }
         await new Promise((resolve) => setTimeout(resolve, discoveryDelayMs));
         discoveryDelayMs = Math.min(500, Math.round(discoveryDelayMs * 1.6));

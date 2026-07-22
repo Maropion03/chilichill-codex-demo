@@ -13,6 +13,7 @@ PORT="${CHILICHILL_CDP_PORT:-9341}"
 
 "$RUNTIME/scripts/install-dream-skin-macos.sh" --port "$PORT" --no-launch
 "$INSTALL_ROOT/scripts/switch-theme-macos.sh" --id "$THEME_ID" --no-apply
+"$INSTALL_ROOT/scripts/install-startup-recovery-macos.sh" --port "$PORT" --load
 
 desktop_launcher="$HOME/Desktop/ChiliChill Codex Skin.command"
 if [ ! -e "$desktop_launcher" ] || /usr/bin/grep -q '^# ChiliChill Codex Skin launcher$' "$desktop_launcher" 2>/dev/null; then
@@ -28,3 +29,4 @@ fi
 
 "$INSTALL_ROOT/scripts/start-dream-skin-macos.sh" --port "$PORT"
 printf '\nChiliChill Codex Skin is installed. Use "%s" for future launches.\n' "$desktop_launcher"
+printf 'Official-icon launches are monitored; recovery always asks before restarting Codex.\n'

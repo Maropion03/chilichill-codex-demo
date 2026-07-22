@@ -57,6 +57,7 @@ cd chilichill-codex-skin
 4. 注册并切换 `ChiliChill · 方街` 预设。
 5. 通过 `127.0.0.1:9341` 启动本机 CDP 注入器。
 6. 在桌面生成 **`ChiliChill Codex Skin.command`** 启动器。
+7. 注册用户级启动恢复代理，检测从官方图标启动后丢失皮肤入口的情况。
 
 ## 以后如何启动
 
@@ -65,6 +66,16 @@ cd chilichill-codex-skin
 ```bash
 ./Start\ ChiliChill\ Codex\ Skin.command
 ```
+
+如果你直接点击官方 Codex 图标，恢复代理会检测到本次进程没有皮肤所需的本地调试端口，并只针对该进程提示一次“重启并应用”。只有你在系统对话框中确认后才会重启 Codex；正常退出 Codex 不会被自动重新拉起。
+
+恢复代理位于：
+
+```text
+~/Library/LaunchAgents/com.openai.codex-dream-skin-studio.startup-recovery.plist
+```
+
+它每 10 秒执行一次轻量状态检查，不修改官方 App、`app.asar` 或代码签名。连续 30 秒无法连接 Codex 的孤立 injector 会自行退出，避免后台长期轮询和刷日志。
 
 直接点击原生 Codex 图标不会携带 CDP 启动参数，因此可能显示默认界面。
 
@@ -90,7 +101,7 @@ cd chilichill-codex-skin
 ./Restore\ Official\ Codex.command
 ```
 
-恢复脚本会停止已记录的注入器、撤销皮肤配置并以官方模式重启 Codex。它不会删除任务、对话、登录状态或官方应用。
+恢复脚本会卸载启动恢复代理、停止已记录的注入器、撤销皮肤配置并以官方模式重启 Codex。它不会删除任务、对话、登录状态或官方应用。
 
 ## 发行自检
 
